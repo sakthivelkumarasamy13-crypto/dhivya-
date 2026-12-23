@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dewly Skincare</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f7;--card:#fff;--ink:#2b1d4a;--soft:#62587c;--sun:#ffd34e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#17112a;--card:#241b3d;--ink:#f1eefb;--soft:#b9b0d4;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Instrument Sans',system-ui,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-block:18px}
+nav a{color:inherit;text-decoration:none;margin-right:16px}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
+.logo{font-size:1.5rem;font-weight:700}
+.hero{display:flex;flex-wrap:wrap;gap:32px;align-items:center;padding-block:48px}
+.hero>div{flex:1 1 300px}
+h1{font-size:clamp(2.6rem,8vw,4.8rem);margin-bottom:18px}
+h2{font-size:2rem;margin:40px 0 16px}
+p{color:var(--soft)}
+button,.btn{font:600 .95rem 'Instrument Sans',system-ui,sans-serif;border:2px solid var(--ink);border-radius:99px;padding:9px 18px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.btn,button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#2b1d4a}
+.hero .btn{margin-top:20px}
+.shelf{display:flex;justify-content:center;align-items:flex-end;gap:14px;background:var(--sun);border-radius:200px 200px 16px 16px;padding:60px 20px 0;min-height:300px}
+.bottle{position:relative;border-radius:18px 18px 4px 4px;background:var(--c);width:var(--w);height:var(--h)}
+.bottle:before{content:"";position:absolute;bottom:100%;left:30%;width:40%;height:24px;background:#2b1d4a;border-radius:6px 6px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.item{background:var(--card);border-radius:16px;padding:20px}
+.item[hidden]{display:none}
+.item .art{height:140px;display:flex;justify-content:center;align-items:flex-end;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+ol{padding-left:20px}li{margin-bottom:8px}
+footer{margin-top:48px;padding-block:24px;border-top:1px solid var(--soft);color:var(--soft)}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <span class="logo">Dewly</span>
+  <span><a href="#shop">Shop</a><a href="#routine">Routine</a><a href="#contact">Contact</a></span>
+  <strong aria-live="polite">Bag: <span id="count">0</span></strong>
+</nav>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <h1>Simple care for happy skin</h1>
+      <p>Cleanser, serum, moisturiser and sunscreen. Everything your daily routine needs, without the clutter.</p>
+      <a class="btn" href="#shop">Shop products</a>
+    </div>
+    <div class="shelf" aria-hidden="true">
+      <div class="bottle" style="--c:#8fd3c1;--w:70px;--h:150px"></div>
+      <div class="bottle" style="--c:#b7a3f0;--w:60px;--h:200px"></div>
+      <div class="bottle" style="--c:#ff9f9f;--w:90px;--h:100px"></div>
+    </div>
+  </header>
+
+  <section id="shop">
+    <h2>Shop by skin type</h2>
+    <div class="filters">
+      <button aria-pressed="true" data-f="all">All</button>
+      <button aria-pressed="false" data-f="oily">Oily</button>
+      <button aria-pressed="false" data-f="dry">Dry</button>
+      <button aria-pressed="false" data-f="sensitive">Sensitive</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="routine">
+    <h2>Your daily routine</h2>
+    <ol>
+      <li><b>Cleanse</b> morning and night.</li>
+      <li><b>Treat</b> with a few drops of serum.</li>
+      <li><b>Moisturise</b> while skin is slightly damp.</li>
+      <li><b>Protect</b> with sunscreen every morning.</li>
+    </ol>
+    <p>Patch test new products before using them on your face.</p>
+  </section>
+</main>
+<footer class="wrap" id="contact">Questions? Write to hello@dewly.example</footer>
+<script>
+const products=[
+ ["Gentle Gel Cleanser",349,"oily sensitive","#8fd3c1",60,110,"A soft foam that rinses clean."],
+ ["Niacinamide Serum",599,"oily","#b7a3f0",40,115,"Lightweight daily serum."],
+ ["Ceramide Cream",499,"dry sensitive","#ff9f9f",90,70,"Rich, comforting moisture."],
+ ["Hyaluronic Serum",649,"dry","#8cc4ff",40,115,"A hydrating layer under cream."],
+ ["SPF 50 Sunscreen",449,"oily dry sensitive","#ffd34e",55,110,"Daily broad spectrum protection."]
+];
+const grid=document.getElementById('grid');
+grid.innerHTML=products.map(([n,p,t,c,w,h,d])=>`<article class="item" data-t="${t}">
+<div class="art"><div class="bottle" style="--c:${c};--w:${w}px;--h:${h}px"></div></div>
+<h3>${n}</h3><p>${d}</p><div class="row"><b>₹${p}</b><button class="add">Add to bag</button></div></article>`).join('');
+let count=0;
+grid.addEventListener('click',e=>{
+  if(!e.target.matches('.add'))return;
+  document.getElementById('count').textContent=++count;
+  e.target.textContent='Added ✓';
+});
+document.querySelector('.filters').addEventListener('click',e=>{
+  const f=e.target.dataset.f;if(!f)return;
+  document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b===e.target));
+  document.querySelectorAll('.item').forEach(i=>i.hidden=f!=='all'&&!i.dataset.t.includes(f));
+});
+</script>
+</body>
+</html>
